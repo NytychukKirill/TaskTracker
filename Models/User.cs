@@ -15,6 +15,6 @@ public class User
     public string PasswordHash { get; set; } = String.Empty;
     
     public Role Role { get; set; }
-    public bool isBlocked { get; set; }
+    public bool IsBlocked { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }

@@ -14,5 +14,4 @@ public class Project
     
     [MaxLength(500, ErrorMessage = "Description must be less than 500 characters long.")]
     public string Description { get; set; } = String.Empty;
-    
 }
