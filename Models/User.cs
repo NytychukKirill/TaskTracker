@@ -5,16 +5,17 @@ namespace TaskTracker.Models;
 
 public class User
 {
-    public Guid Id { get; set; }
+    public Guid Id { get; set; } = Guid.NewGuid();
     
     [EmailAddress]
     public string Email { get; set; } = String.Empty;
     
     [Required]
-    [MinLength(8,  ErrorMessage = "Password must be at least 8 characters long.")]
     public string PasswordHash { get; set; } = String.Empty;
     
-    public Role Role { get; set; }
-    public bool IsBlocked { get; set; }
+    public Role Role { get; set; } = Role.User;
+    public bool IsBlocked { get; set; } = false;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public List<Project> Projects { get; set; } = [];
 }

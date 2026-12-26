@@ -5,8 +5,8 @@ namespace TaskTracker.Models;
 
 public class TaskItem
 {
-    public Guid Id { get; set; }
-    public Guid ProjectId { get; set; }
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid ProjectId { get; set; } 
     
     [Required]
     [MinLength(1,  ErrorMessage = "Title must be at least 1 characters long.")]
@@ -15,9 +15,9 @@ public class TaskItem
     
     [MaxLength(2000,  ErrorMessage = "Description must be at least 2000 characters long.")]
     public string Description { get; set; } =  String.Empty;
-    
-    public Status Status { get; set; }
-    public Priority Priority { get; set; }
+
+    public Status Status { get; set; } = Status.Todo;
+    public Priority Priority { get; set; } = Priority.Medium;
     public DateTime? DueDate { get; set; }
     public DateTime CreatedAt { get; set; } =  DateTime.UtcNow;
     public DateTime UpdatedAt { get; set; } =  DateTime.UtcNow; 
