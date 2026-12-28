@@ -24,6 +24,8 @@
 
     <ItemGroup>
       <Folder Include="Controllers\" />
+      <Folder Include="DTOs\ProjectDTO\" />
+      <Folder Include="DTOs\UserDTO\" />
     </ItemGroup>
 
 </Project>
