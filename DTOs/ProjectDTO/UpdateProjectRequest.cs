@@ -12,4 +12,4 @@ public record UpdateProjectRequest
     
     [MaxLength(500)]
     public string Description { get; set; } = String.Empty;
-}
+}  
