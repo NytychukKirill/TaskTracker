@@ -2,13 +2,14 @@ using System.Text.Json.Serialization;
 using TaskTracker.Data;
 using Microsoft.EntityFrameworkCore;
 using TaskTracker.Service.AdminServices;
+using TaskTracker.Service.ProjectServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("defaultConnection")));
 
-//builder.Services.AddScoped<IAdminService, AdminService>();
+builder.Services.AddScoped<IProjectService, ProjectService>();
 
 builder.Services.AddControllers()
     .AddJsonOptions(o =>
