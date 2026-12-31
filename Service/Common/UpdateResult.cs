@@ -2,7 +2,7 @@ namespace TaskTracker.Service.Common;
 
 public enum UpdateResult
 {
-    Success = 1,
+    Success = 0,
     NotFound = 1,
     Conflict = 2
 }
