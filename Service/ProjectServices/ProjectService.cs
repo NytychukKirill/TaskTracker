@@ -8,7 +8,7 @@ namespace TaskTracker.Service.ProjectServices;
 
 public class ProjectService(AppDbContext db) : IProjectService
 {
-    public async Task<IEnumerable<ProjectResponse>> GetAllProjectAsync(Guid ownerId)
+    public async Task<IEnumerable<ProjectResponse>> GetAllProjectsAsync(Guid ownerId)
     {
         return await db.Projects
             .Where(p => p.OwnerId == ownerId)    

@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TaskTracker.Models;
+using TaskTracker.Models.Enums;
 
 namespace TaskTracker.Data;
 
@@ -23,5 +24,15 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<Project>()
             .HasIndex(p => new { p.OwnerId, p.Name })
             .IsUnique();
+        
+        //temporary user
+        modelBuilder.Entity<User>().HasData(new User
+        {
+            Id = Guid.Parse("11111111-1111-1111-1111-111111111111"),
+            Email = "test@example.com",
+            PasswordHash = "temporary",
+            Role = Role.User,
+            CreatedAt = new DateTime(2027, 1, 1, 0, 0, 0, DateTimeKind.Utc)
+        });
     }
 }
